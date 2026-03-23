@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"log"
 	"net/http"
 	"time"
@@ -26,8 +27,11 @@ func openDB(dsn string) (*sql.DB, error) {
 	err = db.PingContext(ctx)
 	if err != nil {
 		db.Close()
+		log.Fatalf("Database unreachable: %v", err)
 		return nil, err
 	}
+
+	fmt.Println("Successfully connected with database!")
 
 	return db, nil
 }
